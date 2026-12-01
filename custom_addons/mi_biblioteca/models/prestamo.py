@@ -21,10 +21,11 @@ class Prestamo(models.Model):
     )
 
     socio_id = fields.Many2one(
-        'res.partner',
-        string='Socio',
-        required=True,
-        ondelete='restrict'
+    'res.partner',
+    string='Socio',
+    required=True,
+    ondelete='restrict',
+    domain=[('es_socio', '=', True)]
     )
 
     fecha_prestamo = fields.Date(
