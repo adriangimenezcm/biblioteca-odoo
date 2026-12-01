@@ -17,6 +17,27 @@ decoration-muted="estado == 'devuelto'">
 </list>
 </field>
 </record>
+<!-- BÚSQUEDA: campos, filtros y agrupaciones -->
+<record id="prestamo_view_search" model="ir.ui.view">
+<field name="name">biblioteca.prestamo.search</field>
+<field name="model">biblioteca.prestamo</field>
+<field name="arch" type="xml">
+<search>
+<field name="name"/>
+<field name="libro_id"/>
+<field name="socio_id"/>
+<filter name="filtro_prestados" string="Prestados"
+domain="[('estado', '=', 'prestado')]"/>
+<filter name="filtro_devueltos" string="Devueltos"
+domain="[('estado', '=', 'devuelto')]"/>
+<separator/>
+<filter name="agrupar_socio" string="Socio"
+context="{'group_by': 'socio_id'}"/>
+<filter name="agrupar_estado" string="Estado"
+context="{'group_by': 'estado'}"/>
+</search>
+</field>
+</record>
 <!-- FORMULARIO con barra de estado y botones -->
 <record id="prestamo_view_form" model="ir.ui.view">
 <field name="name">biblioteca.prestamo.form</field>
