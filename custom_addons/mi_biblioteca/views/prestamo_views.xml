@@ -80,6 +80,7 @@ readonly="estado != 'borrador'"/>
 <field name="name">Préstamos</field>
 <field name="res_model">biblioteca.prestamo</field>
 <field name="view_mode">list,form</field>
+<field name="context">{'search_default_filtro_prestados': 1}</field>
 </record>
 <menuitem id="menu_prestamos" name="Préstamos"
 parent="menu_biblioteca" action="prestamo_action" sequence="20"/>

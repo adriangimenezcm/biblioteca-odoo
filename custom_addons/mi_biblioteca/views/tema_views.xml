@@ -15,8 +15,12 @@
 <field name="res_model">biblioteca.tema</field>
 <field name="view_mode">list</field>
 </record>
+Oculta el menú Configuración a quien no sea bibliotecario. Añade el atributo groups al
+menú:
 <menuitem id="menu_configuracion" name="Configuración"
-parent="menu_biblioteca" sequence="90"/>
+parent="menu_biblioteca" sequence="90"
+groups="group_bibliotecario"/>
+
 <menuitem id="menu_temas" name="Temas"
 parent="menu_configuracion" action="tema_action" sequence="10"/>
 </odoo>
